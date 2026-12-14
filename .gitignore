@@ -24,3 +24,8 @@ Thumbs.db
 
 # Build files
 build/
+
+# Eclipse IDE
+.classpath
+.project
+.settings/
