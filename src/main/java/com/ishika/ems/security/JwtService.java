@@ -40,11 +40,23 @@ public class JwtService {
 		return extractAllClaims(token).getSubject();
 	}
 	
+//	public boolean isTokenValid(String token, UserDetails userDetails) {
+//		String username = extractUsername(token);
+//		
+//		return username.equals(userDetails.getUsername())
+//				&& extractAllClaims(token).getExpiration().after(new Date());
+//	}
+//	
+	
 	public boolean isTokenValid(String token, UserDetails userDetails) {
-		String username = extractUsername(token);
-		
-		return username.equals(userDetails.getUsername())
-				&& extractAllClaims(token).getExpiration().after(new Date());
+	    String username = extractUsername(token);
+
+	    return username != null
+	            && username.equals(userDetails.getUsername())
+	            && userDetails.isEnabled()
+	            && userDetails.isAccountNonExpired()
+	            && userDetails.isAccountNonLocked()
+	            && userDetails.isCredentialsNonExpired();
 	}
 	
 	private Claims extractAllClaims(String token) {

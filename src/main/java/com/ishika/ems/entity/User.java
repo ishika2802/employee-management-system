@@ -28,6 +28,12 @@ public class User {
 	private String password;
 	
 	@Column(nullable = false)
+	private boolean enabled = true;
+
+	@Column(nullable = false)
+	private boolean accountNonLocked = true;
+	
+	@Column(nullable = false)
 	private String role = "USER";
 	
 	private LocalDateTime createdAt;
@@ -67,6 +73,22 @@ public class User {
 	
 	public void setPassword(String password) {
 		this.password = password;
+	}
+	
+	public boolean isEnabled() {
+	    return enabled;
+	}
+
+	public void setEnabled(boolean enabled) {
+	    this.enabled = enabled;
+	}
+
+	public boolean isAccountNonLocked() {
+	    return accountNonLocked;
+	}
+
+	public void setAccountNonLocked(boolean accountNonLocked) {
+	    this.accountNonLocked = accountNonLocked;
 	}
 	
 	public String getRole() {
