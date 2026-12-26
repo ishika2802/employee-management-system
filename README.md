@@ -114,6 +114,54 @@ The application uses Spring Security and JWT for securing REST APIs.
 | DELETE | `/api/employees/{id}` | Delete employee |
 | GET | `/api/employees/search` | Search and filter employees |
 
+
+## System Architecture
+
+The Employee Management System follows a layered architecture with JWT-based authentication and role-based authorization.
+
+```mermaid
+flowchart TB
+    A["API Clients<br/>Postman / Swagger UI"] --> B["Render Cloud Hosting"]
+
+    B --> C["Spring Boot REST API"]
+
+    C --> D["JWT Authentication Filter"]
+    D --> E["Spring Security<br/>ADMIN / USER"]
+
+    E --> F["Controller Layer"]
+    F --> G["Service Layer"]
+    G --> H["Repository Layer"]
+    H --> I[("TiDB Cloud<br/>MySQL Database")]
+
+    subgraph Application["Spring Boot Application"]
+        D
+        E
+        F
+        G
+        H
+    end
+
+    J["Docker Container"] -. "Packages and runs" .-> C
+
+    F --> K["Global Exception Handler"]
+    G --> K
+```
+
+### Architecture Components
+
+| Component | Responsibility |
+|---|---|
+| Postman / Swagger | API testing and documentation |
+| Render | Cloud application hosting |
+| Spring Security | Authentication and authorization |
+| JWT Filter | Validates bearer tokens |
+| Controller | Handles REST API requests |
+| Service | Implements business logic |
+| Repository | Database operations |
+| TiDB Cloud | MySQL-compatible data storage |
+| Docker | Application containerization |
+
+
 For request and response schemas, parameters and interactive API testing, visit the [Swagger documentation](https://employee-management-system-2ik6.onrender.com/swagger-ui/index.html).
 
 ## 🐳 Run Using Docker
