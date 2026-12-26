@@ -162,6 +162,161 @@ flowchart TB
 | Docker | Application containerization |
 
 
+## API Documentation
+
+Base URL:
+
+```text
+https://employee-management-system-2ik6.onrender.com
+```
+
+All employee endpoints require JWT authentication using the Bearer token, except authentication endpoints.
+
+### 1. Authentication APIs
+
+#### Register User
+
+`POST /api/auth/register`
+
+Request:
+```json
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "Password123"
+}
+```
+
+Expected response: `201 Created`
+
+#### Login
+
+`POST /api/auth/login`
+
+Request:
+```json
+{
+  "username": "testuser",
+  "password": "Password123"
+}
+```
+
+Expected response: `200 OK`
+
+Response:
+```json
+{
+  "token": "<JWT_TOKEN>",
+  "username": "testuser",
+  "role": "USER"
+}
+```
+
+### 2. Employee APIs
+
+**Authorization:** Bearer JWT token required.
+
+#### Create Employee
+
+`POST /api/employees`
+
+Request:
+```json
+{
+  "firstName": "Ishika",
+  "lastName": "Patel",
+  "email": "ishika.patel@example.com",
+  "department": "Engineering",
+  "designation": "QA Engineer",
+  "salary": 65000,
+  "joiningDate": "2026-12-01",
+  "active": true
+}
+```
+
+Expected response: `201 Created`
+
+#### Get All Employees
+
+`GET /api/employees?page=0&size=10&sortBy=id&direction=asc`
+
+Expected response: `200 OK`
+
+Returns a paginated list of employees.
+
+#### Get Employee by ID
+
+`GET /api/employees/{id}`
+
+Example: `GET /api/employees/1`
+
+Expected response: `200 OK`
+
+#### Update Employee
+
+`PUT /api/employees/{id}`
+
+Request:
+```json
+{
+  "firstName": "Ishika",
+  "lastName": "Patel",
+  "email": "ishika.patel@example.com",
+  "department": "Engineering",
+  "designation": "Senior QA Engineer",
+  "salary": 72000,
+  "joiningDate": "2026-12-01",
+  "active": true
+}
+```
+
+Expected response: `200 OK`
+
+#### Delete Employee
+
+`DELETE /api/employees/{id}`
+
+Expected response: `204 No Content`
+
+**Access:** ADMIN only.
+
+#### Search Employees
+
+`GET /api/employees/search?department=Engineering&page=0&size=10`
+
+Supports filtering by:
+- First name
+- Last name
+- Department
+- Active status
+
+Supports pagination and sorting.
+
+Expected response: `200 OK`
+
+### 3. Security and Authorization
+
+| Scenario | Expected HTTP Status |
+|---|---:|
+| Access employee API without token | 401 Unauthorized |
+| Access employee API with invalid token | 401 Unauthorized |
+| USER accesses employee API | 200 OK |
+| USER attempts employee deletion | 403 Forbidden |
+| ADMIN deletes employee | 204 No Content |
+
+### 4. Common HTTP Status Codes
+
+| Status | Meaning |
+|---|---|
+| 200 | Request successful |
+| 201 | Resource created |
+| 204 | Resource deleted successfully |
+| 400 | Validation error |
+| 401 | Authentication required or invalid |
+| 403 | Insufficient permissions |
+| 404 | Employee not found |
+| 409 | Duplicate email conflict |
+
 For request and response schemas, parameters and interactive API testing, visit the [Swagger documentation](https://employee-management-system-2ik6.onrender.com/swagger-ui/index.html).
 
 ## 🐳 Run Using Docker
